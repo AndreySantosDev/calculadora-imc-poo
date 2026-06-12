@@ -1,4 +1,4 @@
-package main.java.imc;
+package imc;
 
 /**
  * Classe concreta Pessoa.

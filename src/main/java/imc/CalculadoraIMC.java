@@ -1,4 +1,4 @@
-package main.java.imc;
+package imc;
 
 /**
  * Interface que define o contrato obrigatório para qualquer classe que

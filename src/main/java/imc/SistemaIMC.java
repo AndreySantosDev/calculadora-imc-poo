@@ -1,4 +1,4 @@
-package main.java.imc;
+package imc;
 
 import java.util.ArrayList;
 import java.util.List;

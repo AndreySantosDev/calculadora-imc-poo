@@ -1,4 +1,4 @@
-package main.java.imc;
+package imc;
 
 /**
  * Classe abstrata que serve de base estrutural para as pessoas no sistema.

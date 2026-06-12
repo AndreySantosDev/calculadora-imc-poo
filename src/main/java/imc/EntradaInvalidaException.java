@@ -1,4 +1,4 @@
-package main.java.imc; // Lembra-te de ajustar o 'package' consoante o nome da pasta que criaste
+package imc; // Lembra-te de ajustar o 'package' consoante o nome da pasta que criaste
 
 /**
  * Exceção personalizada para lidar com inserções inválidas do utilizador.
