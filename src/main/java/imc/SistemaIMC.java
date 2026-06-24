@@ -3,37 +3,31 @@ package imc;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Classe que gerencia os registros. 
- * Aplica o conceito de Composição: O SistemaIMC "tem um" histórico (uma lista de registros).
- */
+// classe que cuida de guardar todos os registros e usa composição: 
+// ou seja, o SistemaIMC "tem uma" lista de histórico grudada dentro dele
 public class SistemaIMC {
     
-    // A lista que vai guardar os registros (associação estrutural / composição)
+    // a lista que vai segurar os dados guardados, mostrando que uma classe tá grudada e depende da outra
     private List<Historico> registros;
 
     public SistemaIMC() {
-        // Inicializa a lista vazia quando o sistema é criado
+        // cria a lista limpa e vazia logo de cara assim que o sistema começa a rodar
         this.registros = new ArrayList<>();
     }
 
-    /**
-     * Adiciona um novo registro à lista.
-     */
+   // Cria a lista limpa e vazia logo de cara assim que o sistema começa a rodar
     public void adicionarRegistro(String nome, double imc, String classificacao) {
         Historico novoRegistro = new Historico(nome, imc, classificacao);
         registros.add(novoRegistro);
     }
 
-    /**
-     * Exibe todos os registros salvos. Se estiver vazio, avisa o usuário.
-     */
+    // passa uma "geral" por tudo que tá salvo e mostra na tela, mas se não tiver nada, avisa que a lista tá zerada
     public void exibirHistorico() {
         System.out.println("\n=== Histórico de Cálculos ===");
         if (registros.isEmpty()) {
             System.out.println("Nenhum cálculo foi registrado ainda.");
         } else {
-            // Um laço de repetição (for-each) para percorrer e exibir a lista
+            // Um laco do tipo "for-each" que passa de um em um por toda a lista pra mostrar cada item na tela
             for (Historico registro : registros) {
                 registro.exibirRegistro();
             }

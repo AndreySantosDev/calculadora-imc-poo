@@ -1,30 +1,26 @@
 package imc;
 
-/**
- * Classe utilitária para cálculos matemáticos.
- * Demonstra o uso de métodos estáticos e recursão.
- */
+// Esse arquivo aqui tem umas continhas de matemática
+// serve pra testar como usa aquele negócio de static 
+// e também aquela parada da função ficar chamando ela mesma sem parar
 public class CalculadoraRecursiva {
 
-    /**
-     * Calcula a potência de um número utilizando recursividade, sem depender
-     * da biblioteca Math.pow().
-     * * @param base     O número base (ex: a altura do usuário).
-     * @param expoente O expoente (ex: 2, para calcular o quadrado da altura).
-     * @return O resultado da potência.
-     */
+    // Aqui faz a conta de um número elevado ao outro
+// Não pode usar aquele Math.pow do java, então a função fica chamando ela mesma pra resolver
+// Tem que colocar qual é a base e qual é o expoente (tipo elevar a 2)
+// e ela devolve o resultado da conta no final
     public static double potencia(double base, int expoente) {
-        // Caso-base: a condição de parada da recursão
+        // Aqui é a regra pra função parar de chamar ela mesma, senão o código fica rodando pra sempre e trava tudo
         if (expoente == 0) {
             return 1;
         }
         
-        // Tratamento rápido para evitar problemas se o expoente for negativo
+        // coloquei isso aqui rapidinho pra não dar pau no código se o número do expoente for negativo
         if (expoente < 0) {
             return 1 / potencia(base, -expoente);
         }
         
-        // Passo recursivo: multiplica a base por ela mesma diminuindo o expoente
+        // Aqui nós multiplicamos o número por ele mesmo e vai diminuindo 1 do expoente até chegar na regra de parar.
         return base * potencia(base, expoente - 1);
     }
 }

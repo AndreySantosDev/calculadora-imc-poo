@@ -1,24 +1,19 @@
 package imc;
 
-/**
- * Interface que define o contrato obrigatório para qualquer classe que
- * assuma a responsabilidade de calcular e classificar o IMC.
- * Garante o pilar da Abstração na nossa arquitetura.
- */
+
+// Aqui vou definir o "contrato obrigatório" para qualquer classe que queira usar e
+//assumir essa responsabilidade de calcular e classificar o IMC. Creio que dessa forma
+//estamos utilizando abstração no projeto.
+
 public interface CalculadoraIMC {
 
-    /**
-     * Assinatura do método para calcular o IMC.
-     * * @param peso   O peso do usuário em quilogramas (kg).
-     * @param altura A altura do usuário em metros (m).
-     * @return O valor numérico do IMC calculado.
-     */
+    // Aqui é onde a gente cria a função pra calcular o imc
+    // Tem que colocar o peso e a altura da pessoa entre os parênteses
+    // Aí no final ele devolve o resultado da conta do imc
     double calcularIMC(double peso, double altura);
 
-    /**
-     * Assinatura do método para classificar o IMC baseado no valor calculado.
-     * * @param imc O valor numérico do IMC.
-     * @return Uma String contendo a classificação (ex: "Peso Normal", "Sobrepeso").
-     */
+    // essa função serve pra falar em qual categoria o imc tá
+// a gente passa o número do imc que deu antes
+// e aí ela devolve um texto escrito se a pessoa tá com "peso normal" ou "sobrepeso"
     String classificarIMC(double imc);
 }

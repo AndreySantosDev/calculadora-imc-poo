@@ -1,19 +1,13 @@
-package imc; // Lembra-te de ajustar o 'package' consoante o nome da pasta que criaste
+package imc; // Não posso esquecer de mudar o nome do package pro mesmo nome que coloquei na pasta do projeto, senão vai dar erro
 
-/**
- * Exceção personalizada para lidar com inserções inválidas do utilizador.
- * Herda de RuntimeException, sendo ideal para falhas lógicas e de validação 
- * de dados em tempo de execução.
- */
+// Criei um erro meu mesmo pra quando o usuário digitar alguma besteira no programa
+// ele possar puxar as coisas daquele RuntimeException pro código não parar do nada quando tiver rodando
 public class EntradaInvalidaException extends RuntimeException {
 
-    /**
-     * Construtor que recebe a mensagem de erro específica.
-     * * @param mensagem A mensagem que detalha o motivo da entrada ser inválida 
-     * (ex: "O peso não pode ser negativo ou zero.").
-     */
+// Esse é o construtor que puxa a mensagem pra avisar qual foi a besteira que o usuário fez
+// Dá pra passar o texto explicando o erro (tipo "não pode colocar peso menor ou igual a zero")
     public EntradaInvalidaException(String mensagem) {
-        // Invoca o construtor da superclasse (RuntimeException) passando a mensagem.
+        //Chama o super pra mandar essa mensagem lá pro pai de todos (o RuntimeException)
         super(mensagem);
     }
 }

@@ -1,9 +1,7 @@
 package imc;
 
-/**
- * Classe abstrata que serve de base estrutural para as pessoas no sistema.
- * Demonstra a aplicação de herança e o uso do modificador 'protected'.
- */
+// Uma classe modelo que não pode virar objeto direto, serve só de base pras outras herdarem as coisas
+// Ela mostra como funciona a herança e deixa usar as variáveis direto nas classes filhas por causa do protected
 public abstract class PessoaBase {
 
     // Atributos protegidos: garantem que apenas esta classe e as suas subclasses
@@ -11,17 +9,13 @@ public abstract class PessoaBase {
     protected String nome;
     protected int idade;
 
-    /**
-     * Construtor da classe base para inicializar os atributos comuns.
-     * * @param nome  O nome da pessoa.
-     * @param idade A idade da pessoa.
-     */
+    // O construtor da classe pai que serve pra receber o nome e a idade e já deixar guardado o que todo mundo tem igual
     public PessoaBase(String nome, int idade) {
         this.nome = nome;
         this.idade = idade;
     }
 
-    // Métodos Getters concretos (já implementados) para encapsulamento básico de leitura
+    // métodos get prontos que só servem pra deixar os outros lerem os valores sem mexer em nada (encapsulamento de leitura)
     public String getNome() {
         return nome;
     }
@@ -30,10 +24,7 @@ public abstract class PessoaBase {
         return idade;
     }
 
-    /**
-     * Método abstrato.
-     * Não possui corpo (código) aqui. Qualquer classe que herde de PessoaBase
-     * será obrigada a criar a lógica para este método.
-     */
+    // método abstrato que não tem código nenhum aqui, serve só de contrato
+// quem herdar dessa classe vai ser obrigado a se virar e escrever a lógica dele
     public abstract void exibirPerfil();
 }

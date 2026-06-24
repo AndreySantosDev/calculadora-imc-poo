@@ -1,33 +1,21 @@
 package imc;
 
-/**
- * Classe Atleta que estende a classe Pessoa.
- * Demonstra herança de três níveis (PessoaBase -> Pessoa -> Atleta) 
- * e aplicação prática do Polimorfismo.
- */
+// classe Atleta 
 public class Atleta extends Pessoa {
 
-    // Atributo específico do atleta
+    // um atributo do atleta
     private String esporte;
 
-    /**
-     * Construtor da classe Atleta.
-     * Repassa os dados básicos para a superclasse (Pessoa) e inicializa o esporte.
-     */
+    // construtor do Atleta
     public Atleta(String nome, int idade, double peso, double altura, String esporte) {
-        super(nome, idade, peso, altura); // Chama o construtor da classe Pessoa
+        super(nome, idade, peso, altura); // estou usando o "super" para chamar o construtor da classe Pessoa
         this.esporte = esporte;
     }
 
     public String getEsporte() {
         return esporte;
     }
-
-    /**
-     * POLIMORFISMO: Sobrescrevendo o método de classificação do IMC.
-     * Atletas possuem maior massa magra (músculos), logo, os limites de IMC são maiores
-     * para serem considerados no "peso normal".
-     */
+    //agora vou usar o "Override" para mudar alguns itens sobre o cálculo do IMC
     @Override
     public String classificarIMC(double imc) {
         if (imc < 20.0) return "Abaixo do peso (Perfil Atleta)";
@@ -36,13 +24,10 @@ public class Atleta extends Pessoa {
         return "Obesidade (Perfil Atleta)";
     }
 
-    /**
-     * Sobrescrevendo o método exibirPerfil para incluir a modalidade esportiva,
-     * reaproveitando o comportamento da classe pai através do 'super'.
-     */
+    //aqui posso sobrescrever o "exibirPerfil" para poder incluir outras informações, como a modalidade esportiva
     @Override
     public void exibirPerfil() {
-        super.exibirPerfil(); // Chama a exibição original da Pessoa
+        super.exibirPerfil(); // nesse caso, consigo chamar o "display" original da Pessoa
         System.out.println("Modalidade: " + esporte + " (Atleta)");
     }
 }

@@ -1,22 +1,18 @@
 package imc;
 
-/**
- * Classe concreta Pessoa.
- * Herda as características de PessoaBase e assina o contrato de CalculadoraIMC.
- */
+// Esse arquivo é a classe Pessoa normal que puxa tudo da PessoaBase
+// e é obrigado a seguir as regras daquela outra interface da CalculadoraIMC
 public class Pessoa extends PessoaBase implements CalculadoraIMC {
 
-    // Atributos privados: blindando os dados (Encapsulamento)
+    // Variáveis trancadas com private pra ninguém de fora mexer direto nelas e dar ruim nos dados (encapsulamento)
     private double peso;
     private double altura;
 
-    /**
-     * Construtor da classe Pessoa.
-     * Repassa nome e idade para a superclasse e usa os setters para validar peso e altura.
-     */
+    // Esse é o construtor da Pessoa que joga o nome e a idade lá pro pai (a superclasse)
+// e usa os setters pra conferir se o peso e a altura tão certos e não deixar passar valor errado
     public Pessoa(String nome, int idade, double peso, double altura) {
-        super(nome, idade); // Chama o construtor da PessoaBase
-        setPeso(peso);      // Usamos o setter no construtor para garantir a validação!
+        super(nome, idade); // Chama o construtor da classe pai pra já preencher o básico que toda pessoa tem
+        setPeso(peso);      // Usa o próprio método set aqui dentro do construtor pra passar pelo filtro e não deixar salvar dado inválido
         setAltura(altura);
     }
 
@@ -29,10 +25,10 @@ public class Pessoa extends PessoaBase implements CalculadoraIMC {
         return altura;
     }
 
-    // Setters com regra de negócio (Validação)
+    // Métodos set que servem como porteiro, só deixam mudar o valor se passar nas regras (validação)
     public void setPeso(double peso) {
         if (peso <= 0) {
-            // Dispara a nossa exceção customizada do Passo 2
+            // Joga na tela aquele erro customizado que a gente criou lá no passo 2 se alguma coisa der errado
             throw new EntradaInvalidaException("Erro: O peso precisa ser maior que zero!");
         }
         this.peso = peso;
@@ -45,18 +41,14 @@ public class Pessoa extends PessoaBase implements CalculadoraIMC {
         this.altura = altura;
     }
 
-    /**
-     * Implementação obrigatória da interface CalculadoraIMC.
-     */
+    // Aqui a gente é obrigado a colocar o código que faz a conta do imc porque "prometeu" lá na interface CalculadoraIMC
     @Override
     public double calcularIMC(double peso, double altura) {
-        // Cálculo básico. No futuro, vamos integrar aquela função recursiva aqui!
+        // Faz a conta simples por enquanto, mas depois a gente vai enfiar aquela função recursiva bem aqui no meio
         return peso / (altura * altura);
     }
 
-    /**
-     * Implementação obrigatória da interface CalculadoraIMC.
-     */
+    // aqui a gente é obrigado a colocar o código que faz a conta do imc porque "prometeu", como no outro caso, lá na interface CalculadoraIMC
     @Override
     public String classificarIMC(double imc) {
         if (imc < 18.5) return "Abaixo do peso";
@@ -65,13 +57,11 @@ public class Pessoa extends PessoaBase implements CalculadoraIMC {
         return "Obesidade";
     }
 
-    /**
-     * Implementação obrigatória do método abstrato da PessoaBase.
-     */
+    // Aqui a gente é obrigado a escrever o código do método que o pai (PessoaBase) deixou só prometido como abstrato
     @Override
     public void exibirPerfil() {
         System.out.println("--- Perfil ---");
-        // 'nome' e 'idade' vêm da classe pai porque são 'protected'
+        // O nome e a idade a gente consegue pegar direto do pai porque eles foram guardados como protected lá na outra classe
         System.out.println("Nome: " + nome + " | Idade: " + idade + " anos");
         System.out.println("Peso: " + peso + " kg | Altura: " + altura + " m");
     }
